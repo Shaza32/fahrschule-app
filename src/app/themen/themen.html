@@ -1,0 +1,19 @@
+<div class="topics-wrapper">
+    <section>
+        <h2>Grundwissen</h2>
+        <div *ngFor="let topic of grundwissen" class="topic-card">
+            <span class="topic-name">{{ topic.name }}</span>
+            <span [ngClass]="['badge', getBadgeClass(topic.count)]">{{ topic.count }}</span>
+            <span class="arrow">›</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>B-Fragen</h2>
+        <div *ngFor="let topic of bFragen" class="topic-card">
+            <span class="topic-name">{{ topic.name }}</span>
+            <span [ngClass]="['badge', getBadgeClass(topic.count)]">{{ topic.count }}</span>
+            <span class="arrow">›</span>
+        </div>
+    </section>
+</div>

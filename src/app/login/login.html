@@ -1,0 +1,16 @@
+<h1>Login</h1>
+
+<p *ngIf="errorMsg" style="color: red">{{ errorMsg }}</p>
+
+<label for="email">E-Mail:</label>
+<input [(ngModel)]="email" type="email" id="email" name="email">
+
+<label for="password">Passwort:</label>
+<input [(ngModel)]="password" type="password" id="password" name="password">
+
+<button (click)="onLogin()">Anmelden</button>
+
+<p>
+    Noch kein Konto?
+    <a [routerLink]="['/register']">Registrieren</a>
+</p>

@@ -1,0 +1,48 @@
+<div class="frage-container" *ngIf="currentQuestion">
+    <h3>
+        Frage {{ currentQuestion.id }}
+        <span *ngIf="currentQuestion.schwierigkeitsgrad">
+            ({{ currentQuestion.schwierigkeitsgrad }})
+        </span>
+    </h3>
+
+    <!-- النص الألماني -->
+    <p class="frage-text">{{ currentQuestion.text }}</p>
+
+    <!-- الترجمة العربية -->
+    <p class="frage-text-arabic" *ngIf="currentQuestion.ar">
+        {{ currentQuestion.ar.text }}
+    </p>
+
+    <!-- صورة -->
+    <img *ngIf="currentQuestion.image" [src]="currentQuestion.image" alt="Bild" class="frage-bild" />
+
+    <!-- الأجوبة -->
+    <div class="antworten">
+        <div *ngFor="let answer of currentQuestion.answers; let i = index" [ngClass]="{
+        'richtig': showResult && answer.correct,
+        'falsch': showResult && !answer.correct && answer.selected
+      }" class="antwort-item">
+            <label>
+                <input type="checkbox" [(ngModel)]="answer.selected" [disabled]="showResult" />
+                {{ answer.text }}
+                <br />
+                <span class="arabic-translation" *ngIf="currentQuestion.ar">
+                    {{ currentQuestion.ar.answers[i] }}
+                </span>
+            </label>
+        </div>
+    </div>
+
+    <!-- النتيجة -->
+    <div *ngIf="showResult" class="result-info">
+        {{ getResultText() }}
+    </div>
+
+    <!-- أزرار التحكم -->
+    <div class="navigation-buttons">
+        <button (click)="goBack()" [disabled]="currentIndex === 0">⟵ Zurück</button>
+        <button (click)="checkAnswer()">✅ Überprüfen</button>
+        <button (click)="goNext()" [disabled]="currentIndex === fragen.length - 1">Weiter ⟶</button>
+    </div>
+</div>
