@@ -3,7 +3,7 @@ import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAOKUBNNefEtTqtgm7ZYE8cpy27l4G1DY8",
+    apiKey: "+++++++++++++++++++++++",
     authDomain: "shaza-fahrschule.firebaseapp.com",
     projectId: "shaza-fahrschule",
     storageBucket: "shaza-fahrschule.appspot.com",
